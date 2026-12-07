@@ -1,0 +1,365 @@
+/* ==========================================================================
+   CYBER//SOC 資安股監控中心模組樣式（完整相容 Light / Dark 雙主題）
+   ========================================================================== */
+
+.csoc-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.csoc-hero {
+  background: var(--bg-card);
+  border: 1px solid var(--border-cyan);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: var(--card-shadow);
+}
+
+.csoc-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.csoc-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.csoc-logo {
+  font-family: var(--font-mono);
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--safe-green);
+  letter-spacing: 0.5px;
+}
+
+.csoc-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.csoc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  background: var(--bg-badge);
+  border: 1px solid var(--border-card);
+  color: var(--text-secondary);
+}
+.csoc-badge.green { background: rgba(5, 150, 105, 0.12); border-color: rgba(5, 150, 105, 0.35); color: var(--safe-green); }
+.csoc-badge.cyan { background: rgba(2, 132, 199, 0.12); border-color: rgba(2, 132, 199, 0.35); color: var(--cyber-cyan); }
+.csoc-badge.rose { background: rgba(225, 29, 72, 0.12); border-color: rgba(225, 29, 72, 0.35); color: var(--alert-rose); }
+.csoc-badge.amber { background: rgba(217, 119, 6, 0.12); border-color: rgba(217, 119, 6, 0.35); color: var(--warn-gold); }
+.csoc-badge.purple { background: rgba(109, 40, 217, 0.12); border-color: rgba(109, 40, 217, 0.35); color: var(--asic-purple); }
+
+/* 跑馬燈與終端機列 */
+.csoc-marquee-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px 10px;
+  margin-bottom: 12px;
+}
+.csoc-tick-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-sub);
+  color: var(--text-main);
+  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.csoc-tick-chip:hover {
+  border-color: var(--cyber-cyan);
+  transform: translateY(-1px);
+}
+
+.csoc-cmd-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card-sub);
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+}
+.csoc-cmd-prompt {
+  color: var(--safe-green);
+  font-weight: 800;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.csoc-cmd-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  outline: none;
+}
+.csoc-cmd-out {
+  margin-top: -6px;
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--bg-card-sub);
+  border: 1px dashed var(--border-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  display: none;
+}
+.csoc-cmd-out.show { display: block; }
+
+/* 子分頁列 */
+.csoc-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 4px;
+}
+.csoc-subbtn {
+  appearance: none;
+  border: 1px solid var(--border-card);
+  background: var(--bg-card-sub);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.csoc-subbtn:hover {
+  border-color: var(--cyber-cyan);
+  color: var(--text-main);
+}
+.csoc-subbtn.active {
+  background: linear-gradient(135deg, var(--cyber-cyan), var(--asic-purple));
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+}
+
+/* 通用卡片與網格 */
+.csoc-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--card-shadow);
+}
+.csoc-card-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-heading);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.csoc-tldr {
+  background: rgba(217, 119, 6, 0.08);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  border-radius: 10px;
+  padding: 12px 15px;
+  margin-bottom: 14px;
+  font-size: 0.83rem;
+  color: var(--text-main);
+  line-height: 1.65;
+}
+.csoc-tldr strong { color: var(--warn-gold); }
+
+.csoc-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.csoc-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.csoc-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+.csoc-stat {
+  background: var(--bg-card-sub);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.csoc-stat-lbl { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
+.csoc-stat-val { font-size: 1.2rem; font-weight: 800; font-family: var(--font-mono); margin-top: 3px; color: var(--text-heading); }
+.csoc-stat-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+
+.csoc-up { color: var(--alert-rose) !important; }
+.csoc-dn { color: var(--safe-green) !important; }
+/* 美股/台股漲跌色：沿用台股習慣紅漲綠跌或清楚標示正負 */
+.csoc-pos { color: #dc2626 !important; font-weight: 700; }
+.csoc-neg { color: #059669 !important; font-weight: 700; }
+[data-theme="dark"] .csoc-pos { color: #fb7185 !important; }
+[data-theme="dark"] .csoc-neg { color: #34d399 !important; }
+
+/* 驅動因子卡 */
+.csoc-driver {
+  background: var(--bg-card-sub);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 13px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.csoc-driver:hover, .csoc-driver.expanded {
+  border-color: var(--cyber-cyan);
+  transform: translateY(-1px);
+}
+.csoc-bar-track {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--border-subtle);
+  overflow: hidden;
+  margin-top: 3px;
+}
+.csoc-bar-fill { height: 100%; border-radius: 99px; }
+
+/* 表格 */
+.csoc-table-wrap { overflow-x: auto; }
+.csoc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.csoc-table th {
+  text-align: left;
+  padding: 9px 10px;
+  background: var(--bg-card-sub);
+  color: var(--text-secondary);
+  font-weight: 800;
+  border-bottom: 2px solid var(--border-card);
+  white-space: nowrap;
+}
+.csoc-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  white-space: nowrap;
+}
+.csoc-table tbody tr:hover {
+  background: rgba(2, 132, 199, 0.06);
+}
+
+/* 篩選鈕 */
+.csoc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.csoc-pill-btn {
+  appearance: none;
+  border: 1px solid var(--border-card);
+  background: var(--bg-card-sub);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.csoc-pill-btn.active {
+  background: var(--cyber-cyan);
+  color: #ffffff;
+  border-color: var(--cyber-cyan);
+}
+
+/* SVG 圖表容器 */
+.csoc-svg-box {
+  background: var(--bg-card-sub);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+/* 釣魚測驗 */
+.csoc-email-box {
+  background: var(--bg-card-sub);
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+}
+.csoc-email-meta {
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed var(--border-card);
+  line-height: 1.6;
+}
+
+/* 詳細視窗 Modal */
+.csoc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.csoc-modal-backdrop.open { display: flex; }
+.csoc-modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border-cyan);
+  border-radius: 14px;
+  max-width: 660px;
+  width: 100%;
+  padding: 20px 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+/* 政策時間軸 */
+.csoc-tl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.csoc-tl-card {
+  background: var(--bg-card-sub);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--cyber-cyan);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+@media (max-width: 1024px) {
+  .csoc-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .csoc-grid-3, .csoc-tl { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .csoc-grid-2, .csoc-grid-4 { grid-template-columns: 1fr; }
+}

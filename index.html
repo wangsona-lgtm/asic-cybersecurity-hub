@@ -7,6 +7,7 @@
   
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/asic_cyber.css">
+  <link rel="stylesheet" href="css/cyber_soc.css?v=20261207a">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
 </head>
 <body>
@@ -29,7 +30,7 @@
         <span class="live-dot"></span>
         <span>CSP 自研晶片浪潮 · 晶片資安在線</span>
       </div>
-      <span style="color:var(--text-muted);">最後更新：2026-11-24</span>
+      <span style="color:var(--text-muted);">最後更新：2026-12-07</span>
     </div>
   </header>
 
@@ -40,6 +41,9 @@
     </button>
     <button class="tab-btn" data-tab="tab-cybersecurity">
       <span>🛡️</span> 全球與台灣資安概念股戰情室
+    </button>
+    <button class="tab-btn" data-tab="tab-cyber-soc">
+      <span>🛰️</span> CYBER//SOC 資安股監控中心
     </button>
     <button class="tab-btn" data-tab="tab-chips">
       <span>⚡</span> Google TPU 全球產業鏈 × 五大 CSP 自研晶片矩陣
@@ -72,6 +76,11 @@
     <!-- 分頁二：全球與台灣資安概念股戰情室 -->
     <section id="tab-cybersecurity" class="tab-pane">
       <div id="cybersecurityContainer"></div>
+    </section>
+
+    <!-- 分頁二之二：CYBER//SOC 資安股監控中心（整合自 GAS 專題系統） -->
+    <section id="tab-cyber-soc" class="tab-pane">
+      <div id="cyberSocContainer"></div>
     </section>
 
     <!-- 分頁三：五大 CSP 自研晶片硬體規格矩陣 -->
@@ -108,5 +117,6 @@
   <script src="js/tco_calculator.js"></script>
   <script src="js/visualizer.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/cyber_soc_module.js?v=20261207a"></script>
 </body>
 </html>
